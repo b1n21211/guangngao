@@ -29,9 +29,9 @@ export default function ResetPasswordForm() {
     }
 
     setLoading(true)
-    const supabase = createClient()
-
+    
     try {
+      const supabase = createClient()
       const code = searchParams.get('code')
       if (code) {
         const { error: exchangeError } =
