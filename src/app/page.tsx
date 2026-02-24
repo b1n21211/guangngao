@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Globe, ShieldCheck, Truck } from "lucide-react";
 import AdUnit from "@/components/ui/AdUnit";
 
@@ -136,6 +137,72 @@ export default function Home() {
             >
               View All <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Latest News Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-12">Latest News</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                id: 1,
+                title: "2024 Global Shipping Trends",
+                summary:
+                  "Stay ahead of the curve with our analysis of the key trends shaping international logistics this year.",
+                image:
+                  "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=A%20modern%20container%20ship%20sailing%20at%20sunset%2C%20representing%20global%20logistics%20and%20trade%2C%20high%20quality%2C%20professional&image_size=landscape_4_3",
+                link: "/blog/global-shipping-trends-2024",
+              },
+              {
+                id: 2,
+                title: "Small Business Export Guide",
+                summary:
+                  "Learn the essential steps for small businesses to successfully expand into international markets.",
+                image:
+                  "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Small%20business%20owner%20preparing%20packages%20for%20shipping%2C%20bright%20warehouse%20background%2C%20success%2C%20growth&image_size=landscape_4_3",
+                link: "/blog/small-business-export-guide",
+              },
+              {
+                id: 3,
+                title: "Understanding Customs Duties",
+                summary:
+                  "Navigate the complex world of customs regulations and import duties with our comprehensive guide.",
+                image:
+                  "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Customs%20officer%20checking%20shipping%20documents%2C%20professional%20setting%2C%20international%20trade%2C%20compliance&image_size=landscape_4_3",
+                link: "/blog/understanding-customs-duties",
+              },
+            ].map((item) => (
+              <div
+                key={item.id}
+                className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow flex flex-col h-full"
+              >
+                <div className="relative h-48 w-full bg-gray-200">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-6 flex flex-col flex-grow">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-gray-600 mb-4 text-sm flex-grow">
+                    {item.summary}
+                  </p>
+                  <Link
+                    href={item.link}
+                    className="text-blue-600 hover:text-blue-800 font-medium text-sm inline-flex items-center mt-auto"
+                  >
+                    Read More <ArrowRight className="ml-1 h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
