@@ -25,6 +25,9 @@ export default function AdUnit({
   const adRef = useRef<HTMLModElement>(null)
 
   useEffect(() => {
+    // 开发环境不执行广告脚本加载，避免报错
+    if (process.env.NODE_ENV === 'development') return
+
     try {
       if (typeof window !== 'undefined') {
         ;(window.adsbygoogle = window.adsbygoogle || []).push({})
